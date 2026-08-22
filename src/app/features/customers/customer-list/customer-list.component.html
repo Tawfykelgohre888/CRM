@@ -1,0 +1,32 @@
+<div class="bg-white rounded-lg shadow-sm p-6">
+  <h2 class="text-xl font-bold text-gray-800 mb-4">Customers</h2>
+
+  <div class="flex items-center justify-between flex-wrap gap-3">
+    <div class="flex items-center gap-3 flex-wrap">
+      <app-search />
+      <app-filter />
+      <app-columns-selector />
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        class="flex items-center gap-2 bg-primary hover:bg-primary-dark text-white text-sm rounded-lg px-4 py-2"
+        (click)="openAddForm()"
+      >
+        <i class="pi pi-plus"></i>
+        Add Customer
+      </button>
+      <app-export-excel />
+    </div>
+  </div>
+
+  <app-table (edit)="openEditForm($event)" />
+</div>
+
+<app-customer-form
+  [visible]="formVisible()"
+  [customer]="editingCustomer()"
+  (closed)="closeForm()"
+  (saved)="onSaved()"
+/>

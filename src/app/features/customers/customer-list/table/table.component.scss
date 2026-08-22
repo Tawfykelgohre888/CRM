@@ -1,0 +1,36 @@
+.custom-table-container {
+  .error-banner {
+    background: #fef2f2;
+    color: #b91c1c;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .action-btn-group {
+    display: inline-flex;
+
+    .action-main-btn,
+    .action-arrow-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 0.4rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .action-main-btn {
+      border-radius: 4px 0 0 4px;
+    }
+
+    .action-arrow-btn {
+      border-radius: 0 4px 4px 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  .text-center {
+    text-align: center;
+  }
+}

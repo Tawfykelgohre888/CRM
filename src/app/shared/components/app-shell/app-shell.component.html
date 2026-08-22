@@ -1,0 +1,57 @@
+<div class="flex h-screen bg-gray-100">
+  <!-- Sidebar -->
+  <aside class="w-56 bg-white border-r border-gray-200 flex flex-col shrink-0">
+    <div class="flex items-center gap-2 px-5 py-4 border-b border-gray-100">
+      <div class="w-8 h-8 rounded bg-primary text-white flex items-center justify-center font-bold text-sm">
+        S
+      </div>
+      <div class="leading-tight">
+        <div class="font-bold text-gray-800 text-sm">CRM</div>
+        <div class="text-xs text-gray-400">Customer</div>
+      </div>
+    </div>
+
+    <nav class="flex-1 py-3">
+      @for (item of navItems; track item.link) {
+        <a
+          [routerLink]="item.link"
+          routerLinkActive="bg-blue-50 text-primary font-medium border-r-2 border-primary"
+          class="flex items-center gap-3 px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-50"
+        >
+          <i class="pi {{ item.icon }} text-[15px]"></i>
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <!-- Main area -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <!-- Topbar -->
+    <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 shrink-0">
+      <div class="flex-1 max-w-xl mx-4">
+        <div class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-400">
+          <i class="pi pi-search"></i>
+          <span>Search or type a command</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 text-gray-500">
+        <button type="button" class="flex items-center gap-1 text-sm border border-gray-200 rounded-md px-2 py-1">
+          en <i class="pi pi-chevron-down text-[10px]"></i>
+        </button>
+        <i class="pi pi-bell"></i>
+        <i class="pi pi-shopping-bag"></i>
+        <div class="flex items-center gap-2 pl-2 border-l border-gray-200">
+          <div class="w-8 h-8 rounded-full bg-gray-300"></div>
+          <span class="text-sm text-gray-700">Hello User!</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page content -->
+    <main class="flex-1 overflow-y-auto p-6">
+      <router-outlet />
+    </main>
+  </div>
+</div>

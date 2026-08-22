@@ -1,0 +1,200 @@
+@if (visible) {
+  <div class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <h3 class="text-lg font-semibold text-gray-800">
+          {{ customer ? 'Edit Customer' : 'Add Customer' }}
+        </h3>
+        <button type="button" class="text-gray-400 hover:text-gray-600" (click)="close()">
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="px-6 py-5">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="form-label">Code *</label>
+            <input type="text" formControlName="Code" class="form-input bg-gray-50" />
+          </div>
+
+          <div>
+            <label class="form-label">Company</label>
+            <select formControlName="Company" class="form-input">
+              <option value="">Select Company</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label">Commercial Name *</label>
+            <input type="text" formControlName="CommercialName" class="form-input" />
+            @if (f.CommercialName.touched && f.CommercialName.invalid) {
+              <p class="form-error">Commercial name is required.</p>
+            }
+          </div>
+
+          <div>
+            <label class="form-label">Legal Arabic Name</label>
+            <input type="text" formControlName="LegalArabicName" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Legal English Name</label>
+            <input type="text" formControlName="LegalEnglishName" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Legal French Name</label>
+            <input type="text" formControlName="LegalFrenchName" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Job Title</label>
+            <input type="text" formControlName="JobTitle" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Birth Date</label>
+            <input type="date" formControlName="BirthDate" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Email</label>
+            <input type="email" formControlName="Email" class="form-input" />
+            @if (f.Email.touched && f.Email.invalid) {
+              <p class="form-error">Enter a valid email.</p>
+            }
+          </div>
+
+          <div>
+            <label class="form-label">Fax</label>
+            <input type="text" formControlName="Fax" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">National ID</label>
+            <input type="text" formControlName="NationalID" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Website</label>
+            <input type="text" formControlName="Website" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Passport Number</label>
+            <input type="text" formControlName="PassportNumber" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Address</label>
+            <input type="text" formControlName="Address" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">District Arabic</label>
+            <input type="text" formControlName="DistrictArabic" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">District English</label>
+            <input type="text" formControlName="DistrictEnglish" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Street Arabic</label>
+            <input type="text" formControlName="StreetArabic" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Street English</label>
+            <input type="text" formControlName="StreetEnglish" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Region</label>
+            <select formControlName="Region" class="form-input">
+              <option value="">Select Region</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label">Country</label>
+            <input type="text" formControlName="Country" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">City</label>
+            <input type="text" formControlName="City" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Main Account</label>
+            <select formControlName="MainAccount" class="form-input">
+              <option value="">Select Main Account</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label">Mobile</label>
+            <input type="text" formControlName="Mobile" class="form-input" placeholder="+201000000000" />
+            @if (f.Mobile.touched && f.Mobile.invalid) {
+              <p class="form-error">Enter a valid mobile number.</p>
+            }
+          </div>
+
+          <div>
+            <label class="form-label">Phone</label>
+            <input type="text" formControlName="Phone" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Building Number</label>
+            <input type="text" formControlName="BuildingNumber" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Postal Code</label>
+            <input type="text" formControlName="PostalCode" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">VAT Registration Number</label>
+            <input type="text" formControlName="VATRegistrationNumber" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Group VAT Registration Number</label>
+            <input type="text" formControlName="GroupVATRegistrationNumber" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Account Number</label>
+            <input type="text" formControlName="AccountNumber" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Swift Number</label>
+            <input type="text" formControlName="SwiftNumber" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Payee Bank</label>
+            <input type="text" formControlName="PayeeBank" class="form-input" />
+          </div>
+
+          <div>
+            <label class="form-label">Commercial Registration Number</label>
+            <input type="text" formControlName="CommercialRegistrationNumber" class="form-input" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-100">
+          <button type="button" class="btn-secondary" (click)="close()">Cancel</button>
+          <button type="submit" class="btn-primary" [disabled]="isSaving">
+            {{ isSaving ? 'Saving...' : 'Save' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

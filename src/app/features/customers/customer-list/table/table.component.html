@@ -1,0 +1,104 @@
+<div class="mt-4">
+  @if (errorMessage()) {
+    <div class="bg-red-50 text-red-700 text-sm rounded-md px-4 py-3 mb-4">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="h-0.5 bg-blue-100 overflow-hidden rounded mb-2">
+      <div class="h-full w-1/3 bg-primary animate-[loading-bar_1.1s_ease-in-out_infinite]"></div>
+    </div>
+  }
+
+  <p-table
+    [value]="customers()"
+    [paginator]="true"
+    [rows]="5"
+    [rowsPerPageOptions]="[5, 10, 20]"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} Results"
+    styleClass="p-datatable-custom"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        @for (col of columns(); track col.field) {
+          <th>{{ col.header }}</th>
+        }
+        <th class="text-center">Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-customer>
+      @if (isLoading()) {
+        <tr>
+          @for (col of columns(); track col.field) {
+            <td><p-skeleton width="80%" height="0.9rem"></p-skeleton></td>
+          }
+          <td><p-skeleton width="60%" height="0.9rem"></p-skeleton></td>
+        </tr>
+      } @else {
+        <tr class="hover:bg-gray-50">
+          @for (col of columns(); track col.field) {
+            <td class="text-sm text-gray-700">{{ getValue(customer, col.field) }}</td>
+          }
+          <td class="text-center relative">
+            <div class="inline-flex rounded-md overflow-hidden">
+              <button
+                type="button"
+                class="bg-primary hover:bg-primary-dark text-white text-xs px-2.5 py-1.5"
+                (click)="toggleActions(customer.Id)"
+              >
+                <i class="pi pi-cog"></i>
+              </button>
+              <button
+                type="button"
+                class="bg-primary hover:bg-primary-dark text-white text-xs px-2 py-1.5 border-l border-white/20"
+                (click)="toggleActions(customer.Id)"
+              >
+                <i class="pi pi-chevron-down"></i>
+              </button>
+            </div>
+
+            @if (openActionsFor() === customer.Id) {
+              <div class="absolute right-0 top-9 z-20 bg-white border border-gray-200 rounded-lg shadow-lg py-2 w-56 text-left">
+                <button type="button" (click)="onEdit(customer)" class="dropdown-item">
+                  <i class="pi pi-pencil text-primary"></i> Edit
+                </button>
+                <button type="button" class="dropdown-item" disabled>
+                  <i class="pi pi-eye text-gray-400"></i> View
+                </button>
+                <button type="button" class="dropdown-item" disabled>
+                  <i class="pi pi-trash text-gray-400"></i> Delete
+                </button>
+                <button type="button" class="dropdown-item" disabled>
+                  <i class="pi pi-map-marker text-gray-400"></i> Location
+                </button>
+                <button type="button" class="dropdown-item" disabled>
+                  <i class="pi pi-paperclip text-gray-400"></i> Attachment
+                </button>
+                <button type="button" class="dropdown-item" disabled>
+                  <i class="pi pi-users text-gray-400"></i> Contacts
+                </button>
+              </div>
+            }
+          </td>
+        </tr>
+      }
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td [attr.colspan]="columns().length + 1" class="text-center text-gray-400 py-6">
+          No matching results
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="paginatorright">
+      <button type="button" class="text-gray-400 hover:text-primary" (click)="refresh()">
+        <i class="pi pi-refresh"></i>
+      </button>
+    </ng-template>
+  </p-table>
+</div>

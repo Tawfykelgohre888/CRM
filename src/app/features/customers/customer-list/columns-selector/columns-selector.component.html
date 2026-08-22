@@ -1,0 +1,9 @@
+<p-multiSelect
+  [options]="customerService.allColumns"
+  [ngModel]="customerService.visibleColumns()"
+  (onChange)="onSelectionChange($event.value)"
+  optionLabel="header"
+  placeholder="Columns"
+  display="chip"
+  styleClass="columns-multiselect"
+/>
